@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -141,7 +142,9 @@ fun EnterUrlComposable(
                         modifier = Modifier.padding(8.dp, 0.dp, 8.dp, 4.dp),
                         color = color,
                         fontSize = 3.em,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
                 Tab(state.currentPage == 1, onClick = {
@@ -161,7 +164,9 @@ fun EnterUrlComposable(
                         modifier = Modifier.padding(8.dp, 0.dp, 8.dp, 4.dp),
                         color = color,
                         fontSize = 3.em,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -213,8 +218,6 @@ fun EnterUrlComposable(
                     }
                 }
             }
-
-            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
