@@ -22,4 +22,7 @@ class ThemeModel @Inject constructor(
 
     val forceDarkMode = settings.forceDarkModeFlow()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
+
+    val useDynamicColors = settings.useDynamicColorsFlow()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
 }

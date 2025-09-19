@@ -79,6 +79,9 @@ class SubscriptionsModel @Inject constructor(
     val forceDarkMode = settings.forceDarkModeFlow()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
+    val useDynamicColors = settings.useDynamicColorsFlow()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
     val syncInterval = AppAccount.getSyncIntervalFlow(context)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AppAccount.DEFAULT_SYNC_INTERVAL)
 
@@ -146,6 +149,11 @@ class SubscriptionsModel @Inject constructor(
     fun onToggleDarkMode(forceDarkMode: Boolean) = viewModelScope.launch(Dispatchers.IO) {
         val settings = Settings(context)
         settings.forceDarkMode(forceDarkMode)
+    }
+
+    fun onToggleDynamicColors(useDynamicColors: Boolean) = viewModelScope.launch(Dispatchers.IO) {
+        val settings = Settings(context)
+        settings.useDynamicColors(useDynamicColors)
     }
 
     fun onSyncIntervalChange(interval: Long) {

@@ -55,6 +55,7 @@
         <item>Once a week</item>
     </string-array>
     <string name="settings_force_dark_theme">Force dark theme</string>
+    <string name="settings_use_dynamic_colors">Use dynamic colors</string>
 
     <!-- AddSubscriptionScreen -->
     <string name="activity_add_calendar">Subscribe to calendar</string>

@@ -9,6 +9,7 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -116,6 +117,7 @@ fun SubscriptionsScreen(
     val subscriptions by model.subscriptions.collectAsState()
     val isRefreshing by model.isRefreshing.collectAsState()
     val forceDarkMode by model.forceDarkMode.collectAsState()
+    val useDynamicColors by model.useDynamicColors.collectAsState()
     val syncInterval by model.syncInterval.collectAsState()
 
     val createFileResultLauncher = rememberLauncherForActivityResult(
@@ -136,6 +138,7 @@ fun SubscriptionsScreen(
         subscriptions = subscriptions,
         uiState = uiState,
         forceDarkMode = forceDarkMode,
+        useDynamicColors = useDynamicColors,
         syncInterval = syncInterval,
         onRefreshRequested = model::onRefreshRequested,
         onForceRefreshRequested = model::onForceRefreshRequested,
@@ -147,6 +150,7 @@ fun SubscriptionsScreen(
         onSyncIntervalChange = model::onSyncIntervalChange,
         onAboutRequested = onAboutRequested,
         onToggleDarkMode = model::onToggleDarkMode,
+        onToggleDynamicColors = model::onToggleDynamicColors,
         onBackupExportRequested = { createFileResultLauncher.launch("icsx5-backup.json") },
         onBackupImportRequested = { loadFileResultLauncher.launch(arrayOf("application/json")) },
         onItemSelected = onItemSelected
@@ -160,6 +164,7 @@ fun SubscriptionsScreen(
     subscriptions: List<Subscription>,
     uiState: SubscriptionsModel.UiState,
     forceDarkMode: Boolean,
+    useDynamicColors: Boolean,
     syncInterval: Long,
     onRefreshRequested: () -> Unit = {},
     onForceRefreshRequested: () -> Unit = {},
@@ -170,6 +175,7 @@ fun SubscriptionsScreen(
     onAutoRevokePermission: () -> Unit = {},
     onSyncIntervalChange: (Long) -> Unit = {},
     onToggleDarkMode: (forceDarkMode: Boolean) -> Unit = {},
+    onToggleDynamicColors: (useDynamicColors: Boolean) -> Unit = {},
     onAboutRequested: () -> Unit = {},
     onBackupExportRequested: () -> Unit = {},
     onBackupImportRequested: () -> Unit = {},
@@ -195,9 +201,11 @@ fun SubscriptionsScreen(
                     ActionOverflowMenu(
                         subscriptionsCount = subscriptions.size,
                         forceDarkMode = forceDarkMode,
+                        useDynamicColors = useDynamicColors,
                         syncInterval = syncInterval,
                         onSyncIntervalChange = onSyncIntervalChange,
                         onToggleDarkMode = onToggleDarkMode,
+                        onToggleDynamicColors = onToggleDynamicColors,
                         onAboutRequested = onAboutRequested,
                         onRefreshRequested = onForceRefreshRequested,
                         onBackupExportRequested = onBackupExportRequested,
@@ -345,9 +353,11 @@ private fun CalendarListContent(
 fun ActionOverflowMenu(
     subscriptionsCount: Int,
     forceDarkMode: Boolean,
+    useDynamicColors: Boolean,
     syncInterval: Long,
     onSyncIntervalChange: (Long) -> Unit = {},
     onToggleDarkMode: (forceDarkMode: Boolean) -> Unit = {},
+    onToggleDynamicColors: (useDynamicColors: Boolean) -> Unit = {},
     onAboutRequested: () -> Unit = {},
     onRefreshRequested: () -> Unit = {},
     onBackupExportRequested: () -> Unit = {},
@@ -379,7 +389,7 @@ fun ActionOverflowMenu(
             },
             dismissButton = stringResource(android.R.string.cancel) to {
                 showImportWarningDialog = false
-                                                                       },
+            },
             onDismissRequest = { showImportWarningDialog = false },
             content = { Text(stringResource(R.string.backup_warning_message)) }
         )
@@ -404,7 +414,10 @@ fun ActionOverflowMenu(
         )
         DropdownMenuItem(
             text = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+                ) {
                     Text(stringResource(R.string.settings_force_dark_theme))
                     Checkbox(
                         checked = forceDarkMode,
@@ -412,9 +425,27 @@ fun ActionOverflowMenu(
                     )
                 }
             },
-            onClick =  {
+            onClick = {
                 showMenu = false
                 onToggleDarkMode(!forceDarkMode)
+            }
+        )
+        DropdownMenuItem(
+            text = {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(stringResource(R.string.settings_use_dynamic_colors))
+                    Checkbox(
+                        checked = useDynamicColors,
+                        onCheckedChange = { onToggleDynamicColors(!useDynamicColors) }
+                    )
+                }
+            },
+            onClick = {
+                showMenu = false
+                onToggleDynamicColors(!useDynamicColors)
             }
         )
         DropdownMenuItem(

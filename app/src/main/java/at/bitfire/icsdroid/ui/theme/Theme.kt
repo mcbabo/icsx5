@@ -4,16 +4,20 @@
 
 package at.bitfire.icsdroid.ui.theme
 
+import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionContext
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -61,10 +65,26 @@ private val LightColors = lightColorScheme(
 @Composable
 fun AppTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
+    val context = LocalContext.current
+
+    val colorScheme = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            if (darkTheme) {
+                dynamicDarkColorScheme(context)
+            } else {
+                dynamicLightColorScheme(context)
+            }
+        }
+
+        darkTheme -> DarkColors
+        else -> LightColors
+    }
+
     MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
+        colorScheme = colorScheme,
         content = content
     )
 
@@ -105,10 +125,15 @@ fun ComponentActivity.setContentThemed(
         val forceDarkTheme by model.forceDarkMode.collectAsState()
         forceDarkTheme || isSystemInDarkTheme()
     },
+    dynamicColor: @Composable () -> Boolean = {
+        val model = hiltViewModel<ThemeModel>()
+        val useDynamicColors by model.useDynamicColors.collectAsState()
+        useDynamicColors
+    },
     content: @Composable () -> Unit
 ) {
     setContent(parent) {
-        AppTheme(darkTheme = darkTheme()) {
+        AppTheme(darkTheme = darkTheme(), dynamicColor()) {
             content()
         }
     }

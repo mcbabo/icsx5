@@ -18,6 +18,7 @@ class Settings(context: Context) {
         const val FORCE_DARK_MODE = "forceDarkMode"
 
         val forceDarkMode = booleanPreferencesKey("forceDarkMode")
+        val useDynamicColors = booleanPreferencesKey("useDynamicColors")
 
         val nextReminder = longPreferencesKey("nextDonationReminder")
     }
@@ -26,10 +27,15 @@ class Settings(context: Context) {
 
 
     fun forceDarkModeFlow(): Flow<Boolean> = dataStore.data.map { it[forceDarkMode] ?: false }
+    fun useDynamicColorsFlow(): Flow<Boolean> = dataStore.data.map { it[useDynamicColors] ?: true }
 
     suspend fun forceDarkMode(force: Boolean) {
         // save setting
         dataStore.edit { it[forceDarkMode] = force }
     }
 
+    suspend fun useDynamicColors(use: Boolean) {
+        // save setting
+        dataStore.edit { it[useDynamicColors] = use }
+    }
 }
