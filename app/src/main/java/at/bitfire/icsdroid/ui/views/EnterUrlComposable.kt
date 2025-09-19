@@ -124,10 +124,11 @@ fun EnterUrlComposable(
             val state = rememberPagerState(pageCount = { 2 })
 
             TabRow(state.currentPage) {
-                Tab(state.currentPage == 0, onClick = {
-                    onUrlChange(null)
-                    scope.launch { state.scrollToPage(0) }},
-                    modifier = Modifier.padding(vertical = 8.dp)
+                Tab(
+                    state.currentPage == 0, onClick = {
+                        onUrlChange(null)
+                        scope.launch { state.scrollToPage(0) }
+                    }
                 ) {
                     val color = if (state.currentPage == 0) MaterialTheme.colorScheme.primary else Color.Gray
                     Spacer(modifier = Modifier.height(4.dp))
@@ -144,9 +145,11 @@ fun EnterUrlComposable(
                         fontWeight = FontWeight.Bold
                     )
                 }
-                Tab(state.currentPage == 1, onClick = {
-                    onUrlChange(null)
-                    scope.launch { state.scrollToPage(1) }},
+                Tab(
+                    state.currentPage == 1, onClick = {
+                        onUrlChange(null)
+                        scope.launch { state.scrollToPage(1) }
+                    },
                     modifier = Modifier.padding(vertical = 8.dp)
                 ) {
                     val color = if (state.currentPage == 1) MaterialTheme.colorScheme.primary else Color.Gray
@@ -174,15 +177,15 @@ fun EnterUrlComposable(
                 state,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
                     .weight(1f),
                 verticalAlignment = Alignment.Top
             ) { index ->
                 Column(
                     modifier = Modifier
-                        .padding(8.dp)
                         .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())) {
+                        .verticalScroll(rememberScrollState())
+                ) {
                     when (index) {
                         0 -> SubscribeToUrl(
                             url,

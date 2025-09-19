@@ -65,8 +65,8 @@ fun SubscriptionSettingsComposable(
         )
 
         // Name and color card
-        Card (
-            modifier = Modifier.padding(8.dp)
+        Card(
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 2.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -76,12 +76,13 @@ fun SubscriptionSettingsComposable(
                     Modifier.weight(5f)
                 ) {
                     Text(
-                        modifier = Modifier.padding(horizontal = 14.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 2.dp),
                         text = url ?: "",
                         color = Color.Gray,
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     TextField(
+                        modifier = Modifier.fillMaxWidth(),
                         value = title ?: "",
                         onValueChange = titleChanged,
                         label = { Text(stringResource(R.string.add_calendar_title_hint)) },
@@ -95,7 +96,8 @@ fun SubscriptionSettingsComposable(
                     modifier = Modifier
                         .weight(1f)
                         .size(48.dp)
-                        .padding(start = 8.dp)) {
+                        .padding(start = 8.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Rounded.Circle,
                         contentDescription = stringResource(R.string.add_calendar_pick_color),
